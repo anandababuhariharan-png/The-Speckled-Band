@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File #27 — The Speckled Band</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --parchment: #f5edd8;
+  --parchment-dark: #e8d9b8;
+  --parchment-darker: #d4c49a;
+  --red: #8b1a1a;
+  --blood: #6b0f0f;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --faded: #5c4a2a;
+  --smoke: #3a3020;
+  --mist: #7a6a4a;
+  --dark-bg: #0d0a06;
+  --card-bg: #0f0b07;
+  --border: #2a1a08;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark-bg);color:var(--parchment);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(13,10,6,0.95);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;padding:0 1rem;gap:0;backdrop-filter:blur(8px);}
+.nav-logo{font-family:'Special Elite',monospace;font-size:13px;color:var(--gold);letter-spacing:2px;margin-right:auto;white-space:nowrap;}
+.nav-links{display:flex;overflow-x:auto;gap:0;}
+.nav-links a{color:var(--mist);text-decoration:none;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1px;padding:0 10px;height:50px;display:flex;align-items:center;text-transform:uppercase;transition:color .2s;border-left:1px solid var(--border);white-space:nowrap;}
+.nav-links a:hover{color:var(--gold);}
+
+/* SECTIONS */
+.page-section{padding:70px 1.5rem 60px;max-width:1100px;margin:0 auto;}
+.sec-label{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:.4rem;}
+h2{font-family:'IM Fell English',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--parchment);margin-bottom:.3rem;}
+.sec-line{width:70px;height:1px;background:var(--gold);margin:1rem 0 2rem;}
+.sec-desc{color:var(--mist);font-size:.95rem;margin-bottom:1.5rem;}
+.section-wrap{border-top:1px solid var(--border);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 1.5rem 4rem;background:radial-gradient(ellipse at center top,#1a0e04,var(--dark-bg) 60%);}
+.stamp{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:4px;color:var(--red);border:2px solid var(--red);padding:5px 18px;margin-bottom:1.5rem;opacity:.85;transform:rotate(-2deg);display:inline-block;}
+.case-no{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:3px;color:var(--mist);margin-bottom:.8rem;text-transform:uppercase;}
+h1{font-family:'IM Fell English',serif;font-size:clamp(2.4rem,7vw,5.5rem);line-height:1.1;margin-bottom:.5rem;text-shadow:0 0 60px rgba(184,134,11,.15);}
+h1 em{color:var(--gold-light);font-style:italic;}
+.hero-sub{font-size:1.1rem;font-style:italic;color:var(--mist);margin-bottom:2.5rem;max-width:480px;}
+.gold-line{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto;}
+.clue-tracker{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:2px;color:var(--faded);margin-bottom:2rem;}
+.clue-tracker span{color:var(--gold);font-size:16px;}
+.btn{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--parchment);background:transparent;border:1px solid var(--gold);padding:12px 28px;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;margin:4px;}
+.btn:hover{background:var(--gold);color:var(--ink);}
+.btn-red{border-color:var(--red);background:var(--red);}
+.btn-red:hover{background:var(--blood);border-color:var(--blood);}
+
+/* FEATURE GRID (hub) */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.feat-btn{background:var(--card-bg);padding:1.4rem 1rem;cursor:pointer;transition:background .2s;text-align:center;border:none;color:var(--parchment);}
+.feat-btn:hover{background:#1a1208;}
+.feat-btn .feat-icon{font-size:26px;display:block;margin-bottom:.6rem;}
+.feat-btn h4{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1px;color:var(--gold-light);text-transform:uppercase;margin-bottom:.3rem;}
+.feat-btn p{font-size:.78rem;color:var(--mist);line-height:1.4;}
+
+/* PANEL SYSTEM */
+.panel{display:none;animation:fadeUp .3s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel-inner{background:var(--card-bg);border:1px solid var(--border);padding:2rem;margin-top:1.5rem;position:relative;}
+.panel-close{position:absolute;top:1rem;right:1rem;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1px;color:var(--mist);background:transparent;border:1px solid var(--border);padding:4px 12px;cursor:pointer;text-transform:uppercase;}
+.panel-close:hover{color:var(--gold);border-color:var(--gold);}
+.panel h3{font-family:'IM Fell English',serif;font-size:1.5rem;color:var(--gold-light);margin-bottom:1rem;}
+.panel p{color:var(--parchment-dark);margin-bottom:.8rem;max-width:700px;}
+
+/* PARCHMENT STYLE */
+.parchment-box{background:#f0e6c8;color:var(--ink);padding:1.5rem;border:1px solid var(--parchment-darker);font-family:'Crimson Pro',serif;}
+.parchment-box h4{font-family:'IM Fell English',serif;font-size:1.2rem;color:var(--smoke);margin-bottom:.5rem;}
+.parchment-box p{color:var(--faded);font-size:.95rem;margin-bottom:.6rem;}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:1rem;}
+.card{background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;transition:border-color .2s;}
+.card:hover{border-color:var(--gold);}
+.card-icon{font-size:24px;margin-bottom:.6rem;display:block;}
+.card h4{font-family:'IM Fell English',serif;font-size:1rem;color:var(--gold-light);margin-bottom:.3rem;}
+.card p{font-size:.82rem;color:var(--mist);line-height:1.5;}
+
+/* QUIZ/GAME ELEMENTS */
+.q-box{background:var(--card-bg);border:1px solid var(--border);padding:2rem;max-width:680px;}
+.q-text{font-family:'IM Fell English',serif;font-size:1.2rem;color:var(--parchment);margin-bottom:1.5rem;line-height:1.5;}
+.q-opts{display:grid;gap:8px;}
+.q-opt{background:transparent;border:1px solid #3a2a10;color:var(--parchment-dark);padding:.9rem 1.2rem;text-align:left;cursor:pointer;font-family:'Crimson Pro',serif;font-size:1rem;transition:all .2s;}
+.q-opt:hover{border-color:var(--gold);background:#1a1208;}
+.q-opt.correct{border-color:#2a5a2a;background:#0d200d;color:#7abf7a;}
+.q-opt.wrong{border-color:var(--blood);background:#200a0a;color:#bf7a7a;}
+.q-opt:disabled{cursor:default;}
+.q-feedback{margin-top:1rem;font-size:.88rem;font-style:italic;color:var(--mist);min-height:20px;}
+.q-next{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 24px;cursor:pointer;margin-top:1.2rem;transition:all .2s;display:none;}
+.q-next:hover{background:var(--gold);color:var(--ink);}
+.progress-bar{height:2px;background:var(--border);margin-bottom:1.5rem;}
+.progress-fill{height:2px;background:var(--gold);transition:width .4s;}
+
+/* CHAT STYLE */
+.chat-wrap{background:#1a1a1a;border:1px solid #333;padding:1rem;max-width:500px;border-radius:4px;}
+.chat-header{background:#075e54;color:white;padding:.6rem 1rem;font-family:'Special Elite',monospace;font-size:11px;letter-spacing:1px;margin:-1rem -1rem .8rem;border-radius:4px 4px 0 0;}
+.msg{margin-bottom:.8rem;display:flex;flex-direction:column;}
+.msg.sent{align-items:flex-end;}
+.msg.recv{align-items:flex-start;}
+.bubble{padding:.6rem .9rem;max-width:80%;font-size:.88rem;line-height:1.5;border-radius:8px;}
+.msg.sent .bubble{background:#075e54;color:#e9ffec;}
+.msg.recv .bubble{background:#262626;color:#e0d8c8;}
+.msg-name{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;color:var(--mist);margin-bottom:2px;text-transform:uppercase;}
+.msg-time{font-size:10px;color:#666;margin-top:2px;}
+
+/* COMIC */
+.comic-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;background:#1a1208;border:2px solid #1a1208;}
+.comic-panel{background:#f5f0e0;color:#1a1208;padding:1rem;position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;}
+.comic-panel .caption{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#5a4a2a;border-bottom:1px solid #d4c49a;padding-bottom:.3rem;margin-bottom:.5rem;}
+.comic-panel .art{font-size:48px;text-align:center;padding:.5rem 0;flex:1;display:flex;align-items:center;justify-content:center;}
+.comic-panel .speech{background:white;border:1.5px solid #1a1208;border-radius:8px;padding:.4rem .6rem;font-size:.78rem;font-family:'Crimson Pro',serif;color:#1a1208;position:relative;margin-top:.3rem;}
+.comic-panel .speech::before{content:'';position:absolute;bottom:-8px;left:16px;border:4px solid transparent;border-top-color:#1a1208;}
+.panel-num{position:absolute;top:4px;right:6px;font-family:'Special Elite',monospace;font-size:18px;color:#d4c49a;}
+
+/* SUSPECT METER */
+.suspect-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.suspect-name{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1px;color:var(--parchment);text-transform:uppercase;min-width:120px;}
+.sus-bar-wrap{flex:1;height:12px;background:var(--border);position:relative;}
+.sus-bar{height:12px;background:var(--red);transition:width 1s;}
+.sus-pct{font-family:'Special Elite',monospace;font-size:9px;color:var(--mist);min-width:36px;text-align:right;}
+
+/* ID CARD */
+.id-card{background:var(--parchment);color:var(--ink);padding:1.5rem;max-width:320px;border:3px double var(--parchment-darker);position:relative;}
+.id-card-header{background:var(--blood);color:var(--parchment);text-align:center;padding:.5rem;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin:-1.5rem -1.5rem .8rem;}
+.id-avatar{width:70px;height:70px;border:2px solid var(--parchment-darker);background:#e0d0a0;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:.8rem;}
+.id-name{font-family:'IM Fell English',serif;font-size:1.3rem;color:var(--smoke);margin-bottom:.2rem;}
+.id-rank{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:2px;color:var(--red);text-transform:uppercase;}
+.id-field{display:flex;gap:.5rem;font-size:.82rem;color:var(--faded);margin-top:.3rem;}
+.id-field strong{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;min-width:60px;}
+.id-stamp{position:absolute;bottom:1rem;right:1rem;font-family:'Special Elite',monospace;font-size:18px;color:var(--red);opacity:.5;transform:rotate(-15deg);border:2px solid var(--red);padding:2px 8px;letter-spacing:2px;}
+
+/* ESCAPE GAME */
+.escape-scene{background:var(--card-bg);border:1px solid var(--border);padding:2rem;max-width:600px;}
+.scene-title{font-family:'IM Fell English',serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:.8rem;}
+.scene-text{color:var(--parchment-dark);margin-bottom:1.2rem;font-style:italic;}
+.scene-choices{display:grid;gap:8px;}
+.scene-choice{background:transparent;border:1px solid #3a2a10;color:var(--parchment-dark);padding:.8rem 1.2rem;text-align:left;cursor:pointer;font-family:'Crimson Pro',serif;font-size:1rem;transition:all .2s;}
+.scene-choice:hover{border-color:var(--gold);background:#1a1208;}
+.scene-result{display:none;margin-top:1rem;padding:1rem;border-left:2px solid var(--gold);color:var(--mist);font-style:italic;}
+
+/* EVIDENCE LOCKER */
+.locker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:1rem;}
+.locker-item{background:var(--card-bg);border:2px solid var(--border);padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;}
+.locker-item.locked{filter:grayscale(.8);opacity:.6;}
+.locker-item.unlocked{border-color:var(--gold);}
+.locker-item .lock-icon{font-size:28px;margin-bottom:.5rem;display:block;}
+.locker-item h4{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem;}
+.locker-item p{font-size:.78rem;color:var(--mist);}
+
+/* TIMELINE */
+.t-track{padding-left:2rem;position:relative;margin-top:1rem;}
+.t-track::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--gold),transparent);}
+.t-evt{position:relative;margin-bottom:2rem;padding-left:1.2rem;}
+.t-evt::before{content:'';position:absolute;left:-1.2rem;top:8px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--dark-bg),0 0 0 4px var(--gold);}
+.t-evt.red::before{background:var(--red);box-shadow:0 0 0 3px var(--dark-bg),0 0 0 4px var(--red);}
+.t-time{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:.2rem;}
+.t-title{font-family:'IM Fell English',serif;font-size:1rem;color:var(--parchment);margin-bottom:.3rem;}
+.t-desc{font-size:.85rem;color:var(--mist);max-width:580px;}
+
+/* SNAKE FACTS */
+.fact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fact-cell{padding:1rem;font-size:.88rem;}
+.fact-cell.story{background:#1a0e0e;border-left:2px solid var(--red);color:var(--parchment-dark);}
+.fact-cell.real{background:#0a1a0a;border-left:2px solid #2a5a2a;color:var(--parchment-dark);}
+.fact-label{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem;}
+.fact-cell.story .fact-label{color:var(--red);}
+.fact-cell.real .fact-label{color:#5abf5a;}
+
+/* HOLMES TEST */
+.obs-image{background:#1a1208;border:1px solid var(--border);padding:2rem;text-align:center;font-size:60px;margin-bottom:1rem;min-height:180px;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;}
+.obs-item{font-size:40px;cursor:default;}
+.obs-countdown{font-family:'Special Elite',monospace;font-size:28px;color:var(--gold);text-align:center;margin-bottom:1rem;}
+
+/* POLICE REPORT */
+.report-doc{background:#f5f0e0;color:var(--ink);padding:2rem;max-width:600px;border:1px solid var(--parchment-darker);}
+.report-header{text-align:center;border-bottom:2px solid var(--smoke);padding-bottom:1rem;margin-bottom:1.2rem;}
+.report-header h3{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--smoke);}
+.report-field{display:grid;grid-template-columns:120px 1fr;gap:4px;margin-bottom:.5rem;font-size:.88rem;}
+.report-field .label{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--faded);padding-top:2px;}
+.report-field .value{color:var(--smoke);border-bottom:1px solid var(--parchment-darker);padding-bottom:2px;}
+.report-section{margin-top:1rem;}
+.report-section h4{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--faded);border-bottom:1px solid var(--parchment-darker);padding-bottom:.3rem;margin-bottom:.5rem;}
+.report-section p{font-size:.85rem;color:var(--smoke);line-height:1.6;}
+.report-signature{margin-top:1.5rem;display:flex;justify-content:space-between;font-size:.8rem;color:var(--faded);}
+
+/* DIARY */
+.diary-entry{background:#faf0d0;color:var(--ink);padding:1.8rem;max-width:580px;border:1px solid var(--parchment-darker);position:relative;}
+.diary-date{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:var(--faded);text-transform:uppercase;margin-bottom:.8rem;}
+.diary-entry p{font-family:'Crimson Pro',serif;font-size:1rem;line-height:1.8;color:var(--smoke);margin-bottom:.8rem;font-style:italic;}
+.diary-tabs{display:flex;gap:4px;margin-bottom:1rem;}
+.diary-tab{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--mist);padding:6px 14px;cursor:pointer;transition:all .2s;}
+.diary-tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+
+/* VICTORIAN CORNER */
+.vic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:1rem;}
+.vic-card{background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;}
+.vic-card .vic-icon{font-size:28px;margin-bottom:.6rem;display:block;}
+.vic-card h4{font-family:'IM Fell English',serif;font-size:1rem;color:var(--gold-light);margin-bottom:.4rem;}
+.vic-card p{font-size:.83rem;color:var(--mist);line-height:1.5;}
+
+/* WATSON PODCAST */
+.podcast-player{background:#111;border:1px solid #333;padding:1.5rem;max-width:500px;border-radius:4px;}
+.pod-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+.pod-art{width:60px;height:60px;background:#1a1208;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:28px;}
+.pod-title{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:1px;color:var(--parchment);text-transform:uppercase;}
+.pod-ep{font-size:.8rem;color:var(--mist);margin-top:.2rem;}
+.pod-controls{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.pod-play{width:40px;height:40px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s;color:var(--ink);}
+.pod-play:hover{background:var(--gold-light);}
+.pod-bar{flex:1;height:4px;background:#333;border-radius:2px;cursor:pointer;position:relative;}
+.pod-fill{height:4px;background:var(--gold);border-radius:2px;transition:width .5s;width:0%;}
+.pod-time{font-family:'Special Elite',monospace;font-size:9px;color:var(--mist);}
+.transcript{margin-top:1rem;max-height:250px;overflow-y:auto;}
+.trans-line{padding:.5rem 0;border-bottom:1px solid #222;font-size:.85rem;color:#888;}
+.trans-line.current{color:var(--parchment-dark);background:#1a1208;padding:.5rem;margin:0 -.5rem;}
+.trans-speaker{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:2px;}
+
+/* HOLMES NOTES */
+.notebook{background:#f8f0d8;color:var(--ink);padding:1.5rem 2rem;max-width:580px;border:1px solid var(--parchment-darker);background-image:repeating-linear-gradient(transparent,transparent 27px,#d4c49a 28px);}
+.notebook p{line-height:28px;font-family:'Crimson Pro',serif;font-size:1rem;color:var(--smoke);margin-bottom:0;}
+.notebook .deduction{color:var(--blood);font-family:'Special Elite',monospace;font-size:.8rem;letter-spacing:1px;}
+.notebook h4{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--faded);margin-bottom:.3rem;margin-top:1rem;}
+
+/* THINK LIKE HOLMES */
+.theory-input{width:100%;background:#0a0804;border:1px solid var(--border);color:var(--parchment);padding:1rem;font-family:'Crimson Pro',serif;font-size:1rem;resize:vertical;min-height:120px;margin:1rem 0;}
+.theory-input:focus{outline:none;border-color:var(--gold);}
+.theory-response{background:#130f08;border-left:2px solid var(--gold);padding:1rem 1.5rem;margin-top:1rem;display:none;font-style:italic;color:var(--parchment-dark);}
+
+/* ALTERNATE SUSPECTS */
+.suspect-card{background:var(--card-bg);border:1px solid var(--border);padding:1.5rem;margin-bottom:12px;}
+.suspect-card h4{font-family:'IM Fell English',serif;font-size:1.1rem;color:var(--parchment);margin-bottom:.3rem;}
+.ruled-out{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;color:var(--red);text-transform:uppercase;margin-bottom:.6rem;}
+.suspect-card p{font-size:.88rem;color:var(--mist);}
+
+/* EASTER EGG */
+.easter-egg{position:fixed;bottom:20px;right:20px;width:38px;height:38px;cursor:pointer;opacity:.25;transition:opacity .2s;font-size:18px;display:flex;align-items:center;justify-content:center;background:#1a1208;border:1px solid var(--border);z-index:500;}
+.easter-egg:hover{opacity:1;}
+.egg-pop{position:fixed;bottom:70px;right:20px;background:#130f08;border:1px solid var(--gold);padding:1rem 1.2rem;max-width:260px;display:none;z-index:501;font-size:.82rem;color:var(--parchment-dark);font-style:italic;}
+.egg-pop.open{display:block;}
+.egg-pop strong{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);display:block;margin-bottom:.4rem;text-transform:uppercase;}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:#3a2a10;text-transform:uppercase;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--dark-bg);}
+::-webkit-scrollbar-thumb{background:#3a2a10;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🔍 Case #27</div>
+  <div class="nav-links">
+    <a href="#features">Activities</a>
+    <a href="#chapters">Chapters</a>
+    <a href="#characters">Dossier</a>
+    <a href="#timeline-sec">Timeline</a>
+    <a href="#quiz-sec">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="case-no">Scotland Yard · Metropolitan Police · 1883</div>
+  <div class="stamp">Confidential Case File</div>
+  <h1>The Adventure of<br><em>The Speckled Band</em></h1>
+  <p class="hero-sub">A complete interactive investigation — read, explore, collect, and solve.</p>
+  <div class="gold-line"></div>
+  <div class="clue-tracker">Clues Collected: <span id="clueCount">0</span> / 8 &nbsp;·&nbsp; Detective Rank: <span id="rankDisplay">Curious Bystander</span></div>
+  <div>
+    <a href="#features" class="btn btn-red">Enter Case File</a>
+    <a href="#quiz-sec" class="btn">Solve the Mystery</a>
+  </div>
+</section>
+
+<!-- ACTIVITIES HUB -->
+<div class="section-wrap" id="features">
+<div class="page-section">
+  <div class="sec-label">Interactive Hub</div>
+  <h2>Choose Your Activity</h2>
+  <div class="sec-line"></div>
+  <p class="sec-desc">20 activities — reading, games, challenges, and creative features. Click any to open it.</p>
+  <div class="features-grid">
+    <button class="feat-btn" onclick="openPanel('chapters')"><span class="feat-icon">📖</span><h4>Story Chapters</h4><p>Read the full story in 5 chapters</p></button>
+    <button class="feat-btn" onclick="openPanel('notes')"><span class="feat-icon">🕵️</span><h4>Case Notes</h4><p>Holmes's deductions step by step</p></button>
+    <button class="feat-btn" onclick="openPanel('clues')"><span class="feat-icon">🔎</span><h4>Clue Board</h4><p>Collect 8 pieces of evidence</p></button>
+    <button class="feat-btn" onclick="openPanel('map')"><span class="feat-icon">🏚️</span><h4>Manor Map</h4><p>Explore Stoke Moran room by room</p></button>
+    <button class="feat-btn" onclick="openPanel('characters')"><span class="feat-icon">📜</span><h4>Dossier</h4><p>Character profile cards</p></button>
+    <button class="feat-btn" onclick="openPanel('diary')"><span class="feat-icon">🎭</span><h4>Diary Entries</h4><p>Helen & Watson's private thoughts</p></button>
+    <button class="feat-btn" onclick="openPanel('whatsapp')"><span class="feat-icon">📱</span><h4>WhatsApp Scene</h4><p>The mystery retold as a chat</p></button>
+    <button class="feat-btn" onclick="openPanel('comic')"><span class="feat-icon">🎨</span><h4>Comic Strip</h4><p>The climax as a comic</p></button>
+    <button class="feat-btn" onclick="openPanel('trial')"><span class="feat-icon">⚖️</span><h4>Put Roylott on Trial</h4><p>You are the judge — decide!</p></button>
+    <button class="feat-btn" onclick="openPanel('deleted')"><span class="feat-icon">🎬</span><h4>Deleted Scene</h4><p>A scene that never happened</p></button>
+    <button class="feat-btn" onclick="openPanel('think')"><span class="feat-icon">🧠</span><h4>Think Like Holmes</h4><p>Pause & form your own theory</p></button>
+    <button class="feat-btn" onclick="openPanel('suspicion')"><span class="feat-icon">📊</span><h4>Suspicion Meter</h4><p>How suspicious is each character?</p></button>
+    <button class="feat-btn" onclick="openPanel('victorian')"><span class="feat-icon">🕰️</span><h4>Victorian Life</h4><p>Life in Holmes's era explained</p></button>
+    <button class="feat-btn" onclick="openPanel('snakefacts')"><span class="feat-icon">🐍</span><h4>Snake Myth vs Fact</h4><p>Story details vs real science</p></button>
+    <button class="feat-btn" onclick="openPanel('police')"><span class="feat-icon">📄</span><h4>Police Report</h4><p>Official investigation document</p></button>
+    <button class="feat-btn" onclick="openPanel('podcast')"><span class="feat-icon">📻</span><h4>Watson's Podcast</h4><p>Fake audio transcript</p></button>
+    <button class="feat-btn" onclick="openPanel('idcard')"><span class="feat-icon">🎟️</span><h4>Detective ID Card</h4><p>Generate your own ID</p></button>
+    <button class="feat-btn" onclick="openPanel('escape')"><span class="feat-icon">🗺️</span><h4>Escape Stoke Moran</h4><p>Choice-based adventure game</p></button>
+    <button class="feat-btn" onclick="openPanel('locker')"><span class="feat-icon">🧩</span><h4>Evidence Locker</h4><p>Unlock evidence by answering</p></button>
+    <button class="feat-btn" onclick="openPanel('obstest')"><span class="feat-icon">💡</span><h4>Observation Test</h4><p>Holmes's attention challenge</p></button>
+  </div>
+
+  <!-- ═══ ALL PANELS ═══ -->
+
+  <!-- CHAPTERS -->
+  <div class="panel" id="panel-chapters">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('chapters')">✕ Close</button>
+    <h3>📖 Story Chapters</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1rem;">
+      <div class="feat-btn" onclick="showChapter(0)" style="cursor:pointer"><span class="feat-icon">🧳</span><h4>I — The Client</h4></div>
+      <div class="feat-btn" onclick="showChapter(1)" style="cursor:pointer"><span class="feat-icon">🏚️</span><h4>II — The House</h4></div>
+      <div class="feat-btn" onclick="showChapter(2)" style="cursor:pointer"><span class="feat-icon">🐍</span><h4>III — The Clues</h4></div>
+      <div class="feat-btn" onclick="showChapter(3)" style="cursor:pointer"><span class="feat-icon">🔦</span><h4>IV — The Investigation</h4></div>
+      <div class="feat-btn" onclick="showChapter(4)" style="cursor:pointer"><span class="feat-icon">💀</span><h4>V — The Solution</h4></div>
+    </div>
+    <div id="chapterText" class="parchment-box" style="display:none;"></div>
+  </div>
+  </div>
+
+  <!-- CASE NOTES -->
+  <div class="panel" id="panel-notes">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('notes')">✕ Close</button>
+    <h3>🕵️ Holmes's Case Notes</h3>
+    <p>Step-by-step deductions as Holmes recorded them in his notebook.</p>
+    <div class="notebook">
+      <h4>Observations — Stoke Moran, April 1883</h4>
+      <p><span class="deduction">OBSERVATION 1:</span> The bed is bolted to the floor. It cannot be moved. This is deliberate.</p>
+      <p><span class="deduction">DEDUCTION:</span> Someone needs the sleeper to remain in a fixed position — directly below a fixed point above.</p>
+      <p><span class="deduction">OBSERVATION 2:</span> The bell-rope connects to nothing. No bell rings when pulled.</p>
+      <p><span class="deduction">DEDUCTION:</span> It is not a bell-rope. It is a bridge — from the ceiling hook, through the ventilator, into the next room.</p>
+      <p><span class="deduction">OBSERVATION 3:</span> The ventilator connects not to the outside, but to Dr. Roylott's room. Newly made.</p>
+      <p><span class="deduction">DEDUCTION:</span> Something small passes through it. A human cannot. An animal can.</p>
+      <p><span class="deduction">OBSERVATION 4:</span> A saucer of milk. A metal safe. A long thin cane with a loop at one end.</p>
+      <p><span class="deduction">CONCLUSION:</span> A trained serpent is kept in the safe, sent through the ventilator at night, recalled by whistle. The victim is bitten in the dark — no marks traceable, no poison detectable by the coroner of 1883.</p>
+      <p><span class="deduction">METHOD:</span> Drive the creature back. Let it meet its master.</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- CLUE BOARD -->
+  <div class="panel" id="panel-clues">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('clues')">✕ Close</button>
+    <h3>🔎 Evidence Clue Board</h3>
+    <p>Click each card to examine the evidence. Collect all 8 to boost your Detective Rank.</p>
+    <div class="cards-grid" id="clueBoard"></div>
+  </div>
+  </div>
+
+  <!-- MANOR MAP -->
+  <div class="panel" id="panel-map">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('map')">✕ Close</button>
+    <h3>🏚️ Stoke Moran Manor — Floor Plan</h3>
+    <p>Click any room. Rooms marked <span style="color:var(--red)">!</span> contain key evidence.</p>
+    <div style="background:#f0e6c8;color:var(--ink);padding:1.5rem;border:1px solid var(--parchment-darker);margin-top:1rem;">
+      <div style="font-family:'IM Fell English',serif;font-size:1.1rem;text-align:center;color:var(--smoke);font-style:italic;margin-bottom:1rem;">— Ground Floor, East Wing — Stoke Moran, Surrey —</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;" id="roomGrid">
+        <div class="room-btn hasclue" onclick="showRoom('roylott')">🕯️<br><span>Roylott's Study</span></div>
+        <div class="room-btn" onclick="showRoom('hall')">🚪<br><span>Main Hall</span></div>
+        <div class="room-btn" onclick="showRoom('kitchen')">🍽️<br><span>Kitchen</span></div>
+        <div class="room-btn hasclue" onclick="showRoom('julia')">💀<br><span>Julia's Room</span></div>
+        <div class="room-btn hasclue" onclick="showRoom('helen')">🛏️<br><span>Helen's Room</span></div>
+        <div class="room-btn" onclick="showRoom('garden')">🌿<br><span>Garden</span></div>
+        <div class="room-btn hasclue" onclick="showRoom('vent')">🔩<br><span>Ventilator</span></div>
+        <div class="room-btn" onclick="showRoom('stable')">🐴<br><span>Stables</span></div>
+        <div class="room-btn hasclue" onclick="showRoom('safe')">🔒<br><span>Iron Safe</span></div>
+      </div>
+      <div id="roomDetail" style="display:none;margin-top:8px;background:var(--parchment);border:1px dashed var(--faded);padding:1rem;"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- CHARACTERS -->
+  <div class="panel" id="panel-characters">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('characters')">✕ Close</button>
+    <h3>📜 Case Dossier — Persons of Interest</h3>
+    <div class="cards-grid">
+      <div class="card"><span class="card-icon">🎩</span><h4>Sherlock Holmes</h4><p style="color:var(--red);font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">Consulting Detective</p><p>The world's only consulting detective, 221B Baker Street. Observes the ventilator, the rope, the bed — and sees murder where others see coincidence.</p></div>
+      <div class="card"><span class="card-icon">📔</span><h4>Dr. Watson</h4><p style="color:var(--red);font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">Companion & Chronicler</p><p>Loyal, armed, and reliable. He keeps watch through the terrifying vigil and records the case as among the most singular Holmes ever solved.</p></div>
+      <div class="card"><span class="card-icon">😰</span><h4>Helen Stoner</h4><p style="color:var(--red);font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">The Client — Victim</p><p>Prematurely grey, living in terror. Her twin sister Julia died mysteriously. Now Helen hears the same whistle in the night and fears she is next.</p></div>
+      <div class="card"><span class="card-icon">☠️</span><h4>Dr. Grimesby Roylott</h4><p style="color:var(--red);font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">The Villain — Stepfather</p><p>Brilliant, violent, and cunning. Returned from India with exotic animals and a murderous plan. Killed his stepdaughter — and died by his own weapon.</p></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- DIARY ENTRIES -->
+  <div class="panel" id="panel-diary">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('diary')">✕ Close</button>
+    <h3>🎭 Private Diary Entries</h3>
+    <div class="diary-tabs">
+      <button class="diary-tab active" onclick="switchDiary('helen',this)">Helen Stoner</button>
+      <button class="diary-tab" onclick="switchDiary('watson',this)">Dr. Watson</button>
+    </div>
+    <div class="diary-entry" id="diaryHelen">
+      <div class="diary-date">2nd April, 1883 — Before Dawn</div>
+      <p>I could not sleep again. The whistle came at half past two — low, insistent, drifting through the wall as if the house itself were breathing. Julia heard it too, before she died. I have moved her things from the room but I cannot move the memory of her face, the terror in her eyes.</p>
+      <p>I have made my decision. Whatever Dr. Roylott may say when he wakes and finds me gone, I must reach London. I must find Mr. Sherlock Holmes. Julia deserves justice. And I deserve to live.</p>
+      <p>The train leaves Leatherhead at six. I will be on it.</p>
+      <div style="text-align:right;font-family:'Special Elite',monospace;font-size:10px;color:var(--faded);margin-top:.5rem;">— H. Stoner</div>
+    </div>
+    <div class="diary-entry" id="diaryWatson" style="display:none;">
+      <div class="diary-date">3rd April, 1883 — Late Evening</div>
+      <p>I have faced dangers in Afghanistan that I thought had hardened me beyond fear. I was wrong. Nothing in my military experience prepared me for sitting in absolute darkness in a dead woman's room, waiting for something to come through a hole in the wall.</p>
+      <p>Holmes sat utterly still for hours — I could not see him but could hear his breathing, slow and measured. How a man maintains such composure with a murderer sleeping twenty feet away I shall never understand.</p>
+      <p>Then the whistle. Then the light. Then that dreadful cry from the adjoining room. I confess my hand shook as I held the lantern.</p>
+      <p>It is over now. But I do not think I shall sleep easily for some weeks.</p>
+      <div style="text-align:right;font-family:'Special Elite',monospace;font-size:10px;color:var(--faded);margin-top:.5rem;">— J.H. Watson, M.D.</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="panel" id="panel-whatsapp">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('whatsapp')">✕ Close</button>
+    <h3>📱 The Case — As a Chat Conversation</h3>
+    <p>Imagine if Helen could have texted Holmes in 1883...</p>
+    <div class="chat-wrap">
+      <div class="chat-header">💬 Helen Stoner · Baker Street Investigations</div>
+      <div class="msg recv"><div class="msg-name">Helen Stoner</div><div class="bubble">Mr Holmes I need your help URGENTLY. My stepfather — I think he's going to kill me</div><div class="msg-time">06:14</div></div>
+      <div class="msg sent"><div class="msg-name">Sherlock Holmes</div><div class="bubble">You are at Stoke Moran. You travelled before dawn. Your left sleeve has chalk — you braced yourself against the wall in darkness. Come to Baker Street immediately.</div><div class="msg-time">06:15</div></div>
+      <div class="msg recv"><div class="bubble">How did you know where I live??</div><div class="msg-time">06:15</div></div>
+      <div class="msg sent"><div class="bubble">Your train ticket. Victoria line. Surrey mud on your boots. It was elementary. What has happened?</div><div class="msg-time">06:16</div></div>
+      <div class="msg recv"><div class="bubble">My sister Julia died 2 years ago. No explanation. Her last words were "the speckled band". Now I hear a whistle at night. Same whistle she described. I'm terrified.</div><div class="msg-time">06:18</div></div>
+      <div class="msg sent"><div class="bubble">Has anything changed in the house recently?</div><div class="msg-time">06:19</div></div>
+      <div class="msg recv"><div class="bubble">Yes — Dr Roylott moved me into Julia's old room last week. Said mine needed repairs.</div><div class="msg-time">06:19</div></div>
+      <div class="msg sent"><div class="bubble">I see. Watson and I will come to Stoke Moran this afternoon. Tell no one. And Miss Stoner — do NOT sleep in that room tonight.</div><div class="msg-time">06:20</div></div>
+      <div class="msg recv"><div class="bubble">🙏🙏 Thank you Mr Holmes</div><div class="msg-time">06:21</div></div>
+      <div class="msg sent"><div class="bubble">One more thing. Is there an iron safe in your stepfather's study?</div><div class="msg-time">06:21</div></div>
+      <div class="msg recv"><div class="bubble">Yes actually. Why?</div><div class="msg-time">06:22</div></div>
+      <div class="msg sent"><div class="bubble">The game is afoot.</div><div class="msg-time">06:22</div></div>
+      <div class="msg sent"><div class="bubble">✓✓</div><div class="msg-time">06:22</div></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- COMIC STRIP -->
+  <div class="panel" id="panel-comic">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('comic')">✕ Close</button>
+    <h3>🎨 Comic Strip — The Climax</h3>
+    <p>The fateful night at Stoke Moran — told in panels.</p>
+    <div class="comic-strip">
+      <div class="comic-panel"><div class="panel-num">1</div><div class="caption">11pm — Total Darkness</div><div class="art">🕯️💨</div><div class="speech">"Not a sound, Watson. Not a whisper."</div></div>
+      <div class="comic-panel"><div class="panel-num">2</div><div class="caption">2am — The Signal</div><div class="art">🪔✨</div><div class="speech">A light from Helen's window. Roylott has retired.</div></div>
+      <div class="comic-panel"><div class="panel-num">3</div><div class="caption">The Whistle</div><div class="art">👂🌬️</div><div class="speech">"Holmes — did you hear that? A low whistle..."</div></div>
+      <div class="comic-panel"><div class="panel-num">4</div><div class="caption">The Strike!</div><div class="art">🔦🐍💥</div><div class="speech">"The snake! Drive it back, Holmes!"</div></div>
+      <div class="comic-panel"><div class="panel-num">5</div><div class="caption">The Cry</div><div class="art">😱🔊</div><div class="speech">A terrible scream — from Roylott's room.</div></div>
+      <div class="comic-panel"><div class="panel-num">6</div><div class="caption">The End</div><div class="art">☠️🐍</div><div class="speech">"The schemer falls into the pit he digs for another."</div></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- TRIAL -->
+  <div class="panel" id="panel-trial">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('trial')">✕ Close</button>
+    <h3>⚖️ The Trial of Dr. Grimesby Roylott</h3>
+    <p style="color:var(--mist);font-style:italic;margin-bottom:1.5rem;">You are the judge. Hear the evidence. Deliver your verdict.</p>
+    <div class="parchment-box" style="margin-bottom:1rem;">
+      <h4>The Prosecution argues:</h4>
+      <p>Dr. Roylott trained a swamp adder to pass through the ventilator and bite his sleeping stepdaughter Julia. He was motivated by financial gain — her inheritance would leave him upon her marriage. He killed once, and was preparing to kill again.</p>
+    </div>
+    <div class="parchment-box" style="margin-bottom:1.5rem;">
+      <h4>The Defence argues:</h4>
+      <p>There is no direct witness to the act of murder. The snake acted of its own accord. Dr. Roylott died before he could be tried. His death was the result of his own dangerous hobby — keeping exotic animals. Correlation is not proof.</p>
+    </div>
+    <div id="verdictArea">
+      <p style="margin-bottom:1rem;color:var(--parchment);">Your Honour — what is your verdict?</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" onclick="giveVerdict('guilty')">⚖️ Guilty of Murder</button>
+        <button class="btn" onclick="giveVerdict('manslaughter')">⚖️ Manslaughter</button>
+        <button class="btn" onclick="giveVerdict('notguilty')">⚖️ Not Proven</button>
+      </div>
+    </div>
+    <div id="verdictResult" style="display:none;margin-top:1.5rem;padding:1.2rem;border-left:2px solid var(--gold);"></div>
+  </div>
+  </div>
+
+  <!-- DELETED SCENE -->
+  <div class="panel" id="panel-deleted">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('deleted')">✕ Close</button>
+    <h3>🎬 Deleted Scene — The Morning After</h3>
+    <p style="color:var(--mist);font-style:italic;margin-bottom:1.5rem;">A scene that could have happened, but was not written by Conan Doyle...</p>
+    <div class="parchment-box">
+      <h4>Baker Street, 221B — The Following Morning</h4>
+      <p>Holmes had not slept. When Watson descended at half past eight, he found him already dressed, seated at his chemical table with a coil of something yellowish-brown in a glass jar before him.</p>
+      <p>"I took a sample," Holmes said, before Watson could ask. "For the monograph."</p>
+      <p>"You're writing about it already?"</p>
+      <p>"I have been writing since four o'clock. 'On the Use of Trained Serpents in the Commission of Murder' — I trust Scotland Yard will find it instructive, though I doubt they have the imagination to use it." He set down his pen. "The coroner recorded Julia Stoner's death as heart failure, Watson. Heart failure. Twenty-four years of medical training, and he missed a swamp adder."</p>
+      <p>Watson sat down heavily. "Will there be an inquest? Into Roylott?"</p>
+      <p>Holmes smiled his thin smile. "There will be a very brief one. I have already spoken to Lestrade. The conclusion will be — death by misadventure." He paused. "Which is, in its own way, entirely accurate."</p>
+      <p>There was a long silence. Outside, London woke in its fog.</p>
+      <p>"Holmes," Watson said finally. "Do you feel nothing? You essentially — sent that snake back to him."</p>
+      <p>Holmes looked up. His grey eyes were quite calm. "I feel," he said quietly, "that Miss Stoner will live to be married. I feel that Julia Stoner has been answered. Beyond that, Watson — I leave feeling to you. It is rather more your department."</p>
+      <p>He returned to his monograph. Watson poured himself a strong tea and said nothing more.</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- THINK LIKE HOLMES -->
+  <div class="panel" id="panel-think">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('think')">✕ Close</button>
+    <h3>🧠 Think Like Holmes</h3>
+    <p>The story pauses here. Holmes has seen: a bed bolted to the floor, a dummy bell-rope, and a ventilator connecting two rooms. He has not yet revealed his theory.</p>
+    <div class="parchment-box" style="margin-bottom:1.5rem;">
+      <h4>What do you deduce?</h4>
+      <p>Given these three clues — the bolted bed, the false rope, the ventilator — what do YOU think is happening? How was Julia killed? What is the method?</p>
+    </div>
+    <textarea class="theory-input" id="theoryInput" placeholder="Write your theory here... What is the murder weapon? How does it work? What is the motive?"></textarea>
+    <button class="btn" onclick="revealTheory()">Compare with Holmes →</button>
+    <div class="theory-response" id="theoryResponse">
+      <strong style="font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);display:block;margin-bottom:.6rem;">HOLMES'S ACTUAL DEDUCTION:</strong>
+      "The bed is fixed so that the sleeper cannot move from a specific spot. The rope is not a rope — it is a bridge from the ceiling to the ventilator. The ventilator does not open to the outside. Something small, trained, deadly passes through it at night and descends the rope to strike the sleeper. A milk saucer and a long cane in Roylott's study confirmed it. A serpent — trained, recalled by whistle. I confess it is one of the most ingenious murder methods I have encountered."
+    </div>
+  </div>
+  </div>
+
+  <!-- SUSPICION METER -->
+  <div class="panel" id="panel-suspicion">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('suspicion')">✕ Close</button>
+    <h3>📊 Suspicion Meter</h3>
+    <p>How suspicious does each character appear at different points in the story? Watch the levels change as the investigation unfolds.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;">
+      <button class="btn" onclick="setSuspicion('start')">At the Start</button>
+      <button class="btn" onclick="setSuspicion('mid')">Mid-Investigation</button>
+      <button class="btn" onclick="setSuspicion('end')">The Revelation</button>
+    </div>
+    <div id="suspicionBars"></div>
+    <p id="suspicionNote" style="color:var(--mist);font-style:italic;margin-top:1rem;"></p>
+  </div>
+  </div>
+
+  <!-- VICTORIAN LIFE -->
+  <div class="panel" id="panel-victorian">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('victorian')">✕ Close</button>
+    <h3>🕰️ Victorian Life Corner</h3>
+    <p>Things from Holmes's era that appear in the story — explained for modern readers.</p>
+    <div class="vic-grid">
+      <div class="vic-card"><span class="vic-icon">🎩</span><h4>Consulting Detectives</h4><p>In 1883, the police were often baffled by complex crimes. Private consulting detectives like Holmes (fictional) advised on cases. Scotland Yard existed but was underfunded.</p></div>
+      <div class="vic-card"><span class="vic-icon">🚂</span><h4>Victorian Railways</h4><p>Helen takes the early train from Leatherhead to London. The Victorian rail network was extensive — you could travel from rural Surrey to central London in under an hour by 1883.</p></div>
+      <div class="vic-card"><span class="vic-icon">🏥</span><h4>Doctors in India</h4><p>Many British doctors served the East India Company or colonial service. They returned wealthy, or, like Roylott, broken. India represented opportunity and danger equally.</p></div>
+      <div class="vic-card"><span class="vic-icon">💰</span><h4>Inheritance Laws</h4><p>Victorian women had limited financial independence. Wives' and daughters' money often passed to male relatives. Helen's inheritance was controlled by her stepfather — a common arrangement that enabled Roylott's motive.</p></div>
+      <div class="vic-card"><span class="vic-icon">🐆</span><h4>Exotic Animals</h4><p>Wealthy Victorians collected exotic animals as status symbols. Roylott's cheetah and baboon were not unusual for the period — private menageries were fashionable and largely unregulated.</p></div>
+      <div class="vic-card"><span class="vic-icon">🕯️</span><h4>Gas Lamps & Darkness</h4><p>In 1883 rural England, nights were genuinely dark. No electric light. Oil lamps and candles. Holmes and Watson's vigil in complete darkness was not theatrical — it was simply what night looked like.</p></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- SNAKE FACTS -->
+  <div class="panel" id="panel-snakefacts">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('snakefacts')">✕ Close</button>
+    <h3>🐍 Snake — Myth vs Fact</h3>
+    <p>How accurate is Conan Doyle's snake science?</p>
+    <div style="margin-top:1rem;">
+      <div class="fact-row">
+        <div class="fact-cell story"><div class="fact-label">📖 In the Story</div>A "swamp adder" — the deadliest snake in India.</div>
+        <div class="fact-cell real"><div class="fact-label">🔬 In Reality</div>No snake called a "swamp adder" exists in India. Doyle likely invented it. The most dangerous Indian snakes are the Big Four: Russell's viper, saw-scaled viper, Indian cobra, and common krait.</div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-cell story">The snake climbs a rope and descends to the bed on command.</div>
+        <div class="fact-cell real">Snakes can climb ropes but do not follow trained commands in this way. They cannot be reliably directed by a whistle — snakes are largely deaf to airborne sound.</div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-cell story">The snake returns when Roylott whistles and offers milk.</div>
+        <div class="fact-cell real">Snakes do not drink milk — this is a widespread myth. They detect vibrations, not sound. A snake could potentially be lured by warmth or scent, not a whistle.</div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-cell story">The snake's venom leaves no trace detectable by an 1883 coroner.</div>
+        <div class="fact-cell real">Largely true for the era. Venom detection was primitive in 1883. The small fang punctures could be easily missed, especially in a dark examination.</div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-cell story">The snake kills Roylott when driven back through the ventilator.</div>
+        <div class="fact-cell real">Plausible — alarmed snakes do strike their handlers. Holmes himself admits: "I am no doubt indirectly responsible for Dr. Roylott's death."</div>
+      </div>
+    </div>
+    <p style="color:var(--mist);font-style:italic;font-size:.85rem;margin-top:1rem;">Holmes himself admitted in a later edition: "I have since had reason to believe that I was wrong to call it a swamp adder." Doyle valued atmosphere over zoology.</p>
+  </div>
+  </div>
+
+  <!-- POLICE REPORT -->
+  <div class="panel" id="panel-police">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('police')">✕ Close</button>
+    <h3>📄 Official Police Report</h3>
+    <div class="report-doc">
+      <div class="report-header">
+        <h3>Metropolitan Police Service<br>Surrey Division — Incident Report</h3>
+        <div style="font-size:.78rem;color:var(--faded);margin-top:.4rem;font-family:'Special Elite',monospace;letter-spacing:1px;">FORM 27-B · UNEXPLAINED DEATH</div>
+      </div>
+      <div class="report-field"><div class="label">Report No.</div><div class="value">SY/1883/0427</div></div>
+      <div class="report-field"><div class="label">Date</div><div class="value">6th April, 1883</div></div>
+      <div class="report-field"><div class="label">Location</div><div class="value">Stoke Moran Manor, Surrey</div></div>
+      <div class="report-field"><div class="label">Deceased</div><div class="value">Dr. Grimesby Roylott, 58, physician</div></div>
+      <div class="report-field"><div class="label">Reporting Officer</div><div class="value">Insp. G. Lestrade, Scotland Yard</div></div>
+      <div class="report-section">
+        <h4>Circumstances of Death</h4>
+        <p>The deceased was found in his armchair at approximately 0200hrs by consulting detective Mr. S. Holmes, who was present at the property at the invitation of Miss H. Stoner. Dr. Roylott was found with a yellow-brown serpent coiled about his head. Cause of death: envenomation. The snake, identified as an Indian swamp adder (species unconfirmed), was secured by Mr. Holmes using a long cane found on the premises.</p>
+      </div>
+      <div class="report-section">
+        <h4>Physical Evidence Recovered</h4>
+        <p>(1) Iron safe, locked, containing saucer of milk and snake handler's cane. (2) Bell-rope connected via ventilator shaft to adjacent bedroom — non-functional as bell. (3) Bed in adjacent room, bolted to floor. (4) Correspondence indicating financial concerns re: stepdaughters' marriage settlements.</p>
+      </div>
+      <div class="report-section">
+        <h4>Conclusions</h4>
+        <p>Death by misadventure. The deceased was keeping a dangerous exotic animal in an unsafe manner. The animal turned upon him. No further persons are sought in connection with this matter. Case closed.</p>
+      </div>
+      <div class="report-signature">
+        <span>Signed: G. Lestrade, Inspector</span>
+        <span>Witnessed: S. Holmes</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- PODCAST -->
+  <div class="panel" id="panel-podcast">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('podcast')">✕ Close</button>
+    <h3>📻 Watson's Podcast — Transcript</h3>
+    <div class="podcast-player">
+      <div class="pod-header">
+        <div class="pod-art">🎙️</div>
+        <div>
+          <div class="pod-title">The Baker Street Files</div>
+          <div class="pod-ep">Ep. 27 — "The Speckled Band" · 18 mins</div>
+        </div>
+      </div>
+      <div class="pod-controls">
+        <button class="pod-play" id="podPlayBtn" onclick="togglePodcast()">▶</button>
+        <div class="pod-bar" onclick="seekPodcast(event)"><div class="pod-fill" id="podFill"></div></div>
+        <div class="pod-time" id="podTime">0:00 / 18:00</div>
+      </div>
+      <div class="transcript" id="transcript">
+        <div class="trans-line" data-t="0"><span class="trans-speaker">Watson (Host)</span>Good evening, and welcome back to The Baker Street Files. I'm Dr. John H. Watson, and tonight — I'm telling you the one that still keeps me awake.</div>
+        <div class="trans-line" data-t="60"><span class="trans-speaker">Watson</span>It was April of 1883. A young woman arrived at our door before sunrise. Terrified. Prematurely aged by fear. Her name was Helen Stoner, and she believed she was going to die.</div>
+        <div class="trans-line" data-t="120"><span class="trans-speaker">Watson</span>Her twin sister Julia had died two years before — no cause found, no explanation. Her last words? "The speckled band." Nobody knew what that meant. Until Holmes did.</div>
+        <div class="trans-line" data-t="200"><span class="trans-speaker">Watson</span>Holmes, I should tell you, took one look at her and knew she'd come by train from Surrey, that she'd been frightened in the dark, and that she was living under the thumb of a dangerous man. He knew all this before she'd said a word.</div>
+        <div class="trans-line" data-t="300"><span class="trans-speaker">Watson</span>Dr. Roylott turned up at Baker Street that same morning. Enormous man. Furious. He bent our fireplace poker with his bare hands as a warning. Holmes straightened it out again after he left. He thought it was funny. I did not.</div>
+        <div class="trans-line" data-t="420"><span class="trans-speaker">Watson</span>That afternoon we went to Stoke Moran. Holmes saw what the local police had missed completely — a bed bolted to the floor, a bell rope that rang no bell, and a ventilator going not outside, but into Roylott's room. He understood the whole mechanism in about seven minutes.</div>
+        <div class="trans-line" data-t="600"><span class="trans-speaker">Watson</span>That night we waited in total darkness. No candle. No lamp. For hours. And then — a whistle. Low. Eerie. And Holmes struck. I won't forget the sound as long as I live.</div>
+        <div class="trans-line" data-t="780"><span class="trans-speaker">Watson</span>Roylott was dead in his chair. His own snake had come back through the ventilator and killed him. Holmes looked at him for a long moment and said — "The schemer falls into the pit he digs for another." Then he suggested we have breakfast.</div>
+        <div class="trans-line" data-t="900"><span class="trans-speaker">Watson</span>That's Sherlock Holmes for you. The most extraordinary mind I ever encountered, and the least sentimental. Anyway — that's the Speckled Band. Subscribe if you want more. Good night.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ID CARD -->
+  <div class="panel" id="panel-idcard">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('idcard')">✕ Close</button>
+    <h3>🎟️ Detective ID Card Generator</h3>
+    <p>Enter your details to receive your official Baker Street Detective credentials.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:1rem 0;">
+      <div><label style="font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:4px;">Your Name</label>
+      <input id="idName" type="text" placeholder="Full name" style="width:100%;background:#0a0804;border:1px solid var(--border);color:var(--parchment);padding:.6rem;font-family:'Crimson Pro',serif;font-size:1rem;"></div>
+      <div><label style="font-family:'Special Elite',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:4px;">Speciality</label>
+      <input id="idSpec" type="text" placeholder="e.g. Forensics" style="width:100%;background:#0a0804;border:1px solid var(--border);color:var(--parchment);padding:.6rem;font-family:'Crimson Pro',serif;font-size:1rem;"></div>
+    </div>
+    <button class="btn btn-red" onclick="generateID()">Generate ID Card →</button>
+    <div id="idCardOutput" style="margin-top:1.5rem;display:none;">
+      <div class="id-card">
+        <div class="id-card-header">Baker Street Investigative Agency — Official ID</div>
+        <div class="id-avatar">🔍</div>
+        <div class="id-name" id="idCardName">—</div>
+        <div class="id-rank" id="idCardRank">Consulting Detective</div>
+        <div class="id-field"><strong>Case</strong> <span>#27 — The Speckled Band</span></div>
+        <div class="id-field"><strong>Clearance</strong> <span>Class A — Full Access</span></div>
+        <div class="id-field"><strong>Speciality</strong> <span id="idCardSpec">—</span></div>
+        <div class="id-field"><strong>Issued</strong> <span>Baker Street, London, 1883</span></div>
+        <div class="id-stamp">VERIFIED</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ESCAPE GAME -->
+  <div class="panel" id="panel-escape">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('escape')">✕ Close</button>
+    <h3>🗺️ Escape Stoke Moran</h3>
+    <p>A choice-based adventure. Your decisions determine your fate.</p>
+    <div class="escape-scene" id="escapeScene"></div>
+  </div>
+  </div>
+
+  <!-- EVIDENCE LOCKER -->
+  <div class="panel" id="panel-locker">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('locker')">✕ Close</button>
+    <h3>🧩 Evidence Locker</h3>
+    <p>Answer a question to unlock each piece of evidence from the vault.</p>
+    <div class="locker-grid" id="lockerGrid"></div>
+    <div id="lockerQuestion" style="display:none;margin-top:1.5rem;" class="q-box">
+      <div class="q-text" id="lockerQ"></div>
+      <div class="q-opts" id="lockerOpts"></div>
+      <div class="q-feedback" id="lockerFeedback"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- OBSERVATION TEST -->
+  <div class="panel" id="panel-obstest">
+  <div class="panel-inner">
+    <button class="panel-close" onclick="closePanel('obstest')">✕ Close</button>
+    <h3>💡 Holmes's Observation Test</h3>
+    <p>Study the scene for 10 seconds. Then it disappears. Answer from memory.</p>
+    <div id="obsStage1">
+      <button class="btn btn-red" onclick="startObsTest()">Begin the Test →</button>
+    </div>
+    <div id="obsStage2" style="display:none;">
+      <div class="obs-countdown" id="obsTimer">10</div>
+      <div class="obs-image" id="obsScene"></div>
+    </div>
+    <div id="obsStage3" style="display:none;" class="q-box">
+      <div class="q-text" id="obsQ"></div>
+      <div class="q-opts" id="obsOpts"></div>
+      <div class="q-feedback" id="obsFeedback"></div>
+      <div id="obsResult" style="display:none;margin-top:1rem;"></div>
+    </div>
+  </div>
+  </div>
+
+</div><!-- end features panel area -->
+</div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="section-wrap" id="quiz-sec">
+<div class="page-section">
+  <div class="sec-label">Final Examination</div>
+  <h2>Solve the Mystery — Quiz</h2>
+  <div class="sec-line"></div>
+  <div class="q-box" id="quizBox">
+    <div class="progress-bar"><div class="progress-fill" id="qProgressFill" style="width:16.6%"></div></div>
+    <div style="font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:var(--mist);text-transform:uppercase;margin-bottom:1rem;" id="qProgressLabel">Question 1 of 6</div>
+    <div id="quizActive">
+      <div class="q-text" id="qQuestion"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-feedback" id="qFeedback"></div>
+      <button class="q-next" id="qNext" onclick="nextQuizQ()">Next Deduction →</button>
+    </div>
+    <div id="quizResult" style="display:none;text-align:center;padding:2rem 0;">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;" id="qRankIcon"></div>
+      <div style="font-family:'IM Fell English',serif;font-size:1.8rem;color:var(--gold-light);margin-bottom:.3rem;" id="qRankTitle"></div>
+      <div style="font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:1rem;" id="qRankSub"></div>
+      <div style="font-style:italic;color:var(--mist);font-size:.95rem;margin-bottom:1.5rem;" id="qRankDesc"></div>
+      <div style="font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1px;color:var(--mist);margin-bottom:1.5rem;">Score: <span style="color:var(--gold)" id="qFinalScore">0</span>/6 &nbsp;·&nbsp; Clues: <span style="color:var(--gold)" id="qFinalClues">0</span>/8</div>
+      <button class="btn" onclick="restartQuiz()">Try Again</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section-wrap" id="timeline-sec">
+<div class="page-section">
+  <div class="sec-label">Chronology</div>
+  <h2>Timeline of Events</h2>
+  <div class="sec-line"></div>
+  <div class="t-track">
+    <div class="t-evt"><div class="t-time">1878 — Calcutta, India</div><div class="t-title">Roylott imprisoned</div><div class="t-desc">Dr. Roylott kills his native butler in a fit of rage and serves time in prison. He returns to England broken, bitter, and dangerous.</div></div>
+    <div class="t-evt red"><div class="t-time">1881 — Stoke Moran</div><div class="t-title">Julia Stoner dies</div><div class="t-desc">Two weeks before her wedding, Julia dies in agony. Her final words — "the speckled band" — confound the coroner. Cause of death: unknown.</div></div>
+    <div class="t-evt"><div class="t-time">Spring 1883</div><div class="t-title">Helen becomes engaged</div><div class="t-desc">Helen announces her engagement. Roylott moves her into Julia's old room on the pretext of repairs. The whistle begins again at night.</div></div>
+    <div class="t-evt"><div class="t-time">6th April, 1883 — Dawn</div><div class="t-title">Helen visits Baker Street</div><div class="t-desc">Helen steals away while Roylott sleeps. She reaches 221B before sunrise. Holmes accepts the case at once.</div></div>
+    <div class="t-evt red"><div class="t-time">Same Day — Morning</div><div class="t-title">Roylott confronts Holmes</div><div class="t-desc">Roylott arrives at Baker Street in fury. He bends the poker. Holmes straightens it, entirely unimpressed.</div></div>
+    <div class="t-evt"><div class="t-time">Same Day — Afternoon</div><div class="t-title">The manor is examined</div><div class="t-desc">Holmes identifies the three key clues: the bolted bed, the dummy rope, the ventilator. The method is clear. The vigil is planned.</div></div>
+    <div class="t-evt red"><div class="t-time">That Night — 2am</div><div class="t-title">The snake is driven back</div><div class="t-desc">Holmes strikes the descending snake with his cane. It retreats through the ventilator. Roylott's scream follows. He is found dead — killed by his own weapon.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- EASTER EGG -->
+<div class="easter-egg" onclick="toggleEgg()" title="Secret">🔍</div>
+<div class="egg-pop" id="eggPop"><strong>Holmes's Notebook</strong><span id="eggText"></span></div>
+
+<footer>Case File #27 · The Speckled Band · Arthur Conan Doyle · 1892 · Interactive Edition</footer>
+
+<style>
+.room-btn{background:#e8d9b8;border:1px solid var(--parchment-darker);padding:.8rem .5rem;cursor:pointer;text-align:center;transition:background .2s;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;position:relative;}
+.room-btn span{font-family:'Special Elite',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--faded);display:block;margin-top:3px;}
+.room-btn:hover{background:#ddd0a8;}
+.room-btn.hasclue{border:2px solid var(--red);}
+.room-btn.hasclue::after{content:'!';position:absolute;top:3px;right:5px;color:var(--red);font-weight:bold;font-size:11px;}
+</style>
+
+<script>
+// ── STATE ──
+let collectedClues = 0;
+const collectedSet = new Set();
+let qScore = 0, qCurrent = 0, qAnswered = false;
+let escapeNode = 0;
+let obsAnswered = false, obsQIdx = 0;
+let lockerActive = -1;
+let podPlaying = false, podProgress = 0, podInterval = null;
+let suspicionState = 'start';
+
+function updateRank() {
+  const total = qScore + Math.floor(collectedClues / 2);
+  let rank = total >= 8 ? 'Consulting Detective' : total >= 6 ? 'Scotland Yard Inspector' : total >= 4 ? 'Irregular Operative' : 'Curious Bystander';
+  document.getElementById('rankDisplay').textContent = rank;
+  document.getElementById('clueCount').textContent = collectedClues;
+}
+
+// ── PANELS ──
+function openPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('panel-' + id);
+  if (el) { el.classList.add('active'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); }
+  if (id === 'clues') renderClueBoard();
+  if (id === 'escape') startEscape();
+  if (id === 'locker') renderLocker();
+  if (id === 'suspicion') setSuspicion('start');
+}
+function closePanel(id) { document.getElementById('panel-' + id).classList.remove('active'); }
+
+// ── CHAPTERS ──
+const chapters = [
+  { title: 'I — The Client', text: 'In the early spring of 1883, a woman in a state of extreme agitation appeared at 221B Baker Street before daybreak. Helen Stoner, stepdaughter of Dr. Grimesby Roylott, had travelled through the night from Surrey. Her face was drawn and haggard; her hair prematurely streaked with grey. She told Holmes of her twin sister Julia, who had died two years prior under mysterious circumstances — her dying words being "the speckled band." Now Helen herself was in danger: moved into Julia\'s old room, she had begun to hear the same low whistle in the night that Julia had described. Holmes accepted the case immediately. "You have done wisely in coming to me," he said.' },
+  { title: 'II — The House', text: 'Stoke Moran Manor presented a bleak aspect. Dr. Roylott, once a distinguished physician in Calcutta, had returned to England bitter and ruined by violent tempers. He kept dangerous exotic animals from India — a cheetah and a baboon — that roamed the grounds. The manor\'s right wing was barely habitable. Three bedrooms opened onto a corridor facing the overgrown lawn: those of Dr. Roylott, the late Julia, and Helen. Julia\'s room — now Helen\'s — was flanked by the doctor\'s, connected by a narrow ventilator. The estate was isolated, the nearest village a mile away.' },
+  { title: 'III — The Clues', text: 'Holmes examined Helen\'s room with meticulous care. Three objects defied ordinary explanation. First: a bed bolted to the floor — it could not be moved from its position directly beneath the bell rope. Second: the bell rope itself was a dummy — it connected to no bell, but disappeared into a small hole near the ventilator. Third: the ventilator between rooms was newly made, too small for a person, opening not to the outside but directly into Roylott\'s study. In that study: an iron safe, a saucer of milk, and a long thin cane with a loop at one end. Holmes saw the whole mechanism. "When a doctor goes wrong," he murmured, "he is the first of criminals."' },
+  { title: 'IV — The Investigation', text: 'That night, Holmes and Watson concealed themselves in Helen\'s room in total darkness. Holmes had arranged for Helen to signal with a lamp when Roylott retired, then take refuge in her former room. The two men sat utterly motionless for hours. At around two in the morning — a low, clear whistle. Holmes instantly struck a match and lashed upward at the bell-rope with his hunting crop. A terrible cry rang out from the adjoining room — a prolonged, dreadful scream unlike anything Watson had heard before.' },
+  { title: 'V — The Solution', text: 'In Roylott\'s study they found him dead in his armchair. A peculiar yellow-brown band was coiled about his head — a swamp adder, the deadliest snake in India. Roylott had trained it to traverse the ventilator and descend the rope to strike the sleeping victim, recalled by a whistle and the lure of milk. When Holmes drove it back in a frenzy, the maddened snake had turned on its master. The motive was financial: under the terms of his late wife\'s will, marriage by either stepdaughter would reduce his income substantially. He had killed Julia. He had been preparing to kill Helen. "The schemer falls into the pit which he digs for another," said Holmes.' }
+];
+
+function showChapter(idx) {
+  const box = document.getElementById('chapterText');
+  box.style.display = 'block';
+  box.innerHTML = `<h4>${chapters[idx].title}</h4><p>${chapters[idx].text}</p>`;
+}
+
+// ── CLUE BOARD ──
+const clueData = [
+  { icon: '🐍', name: 'Swamp Adder', desc: 'The murder weapon — a trained Indian serpent.', detail: 'Trained by Roylott to traverse the ventilator nightly and descend the bell-rope to strike the sleeping victim. Recalled by whistle.' },
+  { icon: '🔔', name: 'Dummy Bell-Rope', desc: 'Connects to nothing — serves only as a bridge.', detail: 'The rope passes through a hole near the ventilator, providing a physical path for the snake from ceiling to bed.' },
+  { icon: '🔩', name: 'The Ventilator', desc: 'Connects the two rooms — the snake\'s highway.', detail: 'Newly made, opening into Roylott\'s study rather than outside. Exactly wide enough for a trained snake to pass through.' },
+  { icon: '🛏️', name: 'Bolted Bed', desc: 'Fixed to the floor — the sleeper cannot move.', detail: 'Positioned directly below the bell-rope so the victim is always in range of the descending snake.' },
+  { icon: '🥛', name: 'Saucer of Milk', desc: 'Roylott\'s lure to recall the snake.', detail: 'Combined with a whistle, used to recall the serpent after its work was done. Found near the iron safe.' },
+  { icon: '🔒', name: 'The Iron Safe', desc: 'The snake\'s home between deployments.', detail: 'Holmes deduced the safe housed the living snake. Helen thought it contained papers. It contained a killer.' },
+  { icon: '🎩', name: 'Holmes\'s Cane', desc: 'The instrument that saved Helen\'s life.', detail: 'Holmes lashed at the descending snake, driving it into a frenzy back through the ventilator — where it struck Roylott.' },
+  { icon: '📜', name: 'Julia\'s Last Words', desc: '"The band... the speckled band!"', detail: 'Her dying description of the mottled snake coiled about her head — the single clue that survived her death.' },
+];
+
+function renderClueBoard() {
+  const board = document.getElementById('clueBoard');
+  board.innerHTML = '';
+  clueData.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'card' + (collectedSet.has(i) ? ' collected' : '');
+    el.style.background = collectedSet.has(i) ? '#1a1208' : 'var(--card-bg)';
+    el.style.borderColor = collectedSet.has(i) ? 'var(--gold)' : 'var(--border)';
+    el.style.cursor = 'pointer';
+    el.innerHTML = `<span class="card-icon">${c.icon}</span><h4>${c.name}</h4><p>${c.desc}</p><p style="font-size:.78rem;color:var(--gold-light);font-style:italic;margin-top:.4rem;">${c.detail}</p>${!collectedSet.has(i) ? `<button class="btn" style="margin-top:.8rem;font-size:9px;padding:6px 14px;" onclick="collectClue(event,${i})">+ Collect Evidence</button>` : '<div style="font-family:\'Special Elite\',monospace;font-size:9px;letter-spacing:1px;color:var(--gold);margin-top:.5rem;text-transform:uppercase;">✓ Collected</div>'}`;
+    board.appendChild(el);
+  });
+}
+
+function collectClue(e, i) {
+  e.stopPropagation();
+  if (collectedSet.has(i)) return;
+  collectedSet.add(i); collectedClues++;
+  updateRank(); renderClueBoard();
+}
+
+// ── MANOR MAP ──
+const roomData = {
+  roylott: { name: "Roylott's Study", text: "A heavy, sinister room. The iron safe sits in the corner — supposedly containing papers, actually housing the trained snake. A saucer of milk and a long looped cane nearby confirm Holmes's deduction.", clue: "Key Clues: Iron Safe · Milk Saucer · Training Cane" },
+  hall: { name: "The Main Hall", text: "Dark and draughty, with portraits of the Roylott family watching from the walls. All servants were long ago driven away by the doctor's violent tempers." },
+  kitchen: { name: "The Kitchen", text: "Used rarely. The estate is understaffed — Roylott preferred isolation. Helen cooked simply. The kitchen holds no clues of significance." },
+  julia: { name: "Julia's Room — The Death Room", text: "The room where Julia Stoner died in 1881. She reached the corridor, screaming of 'a speckled band.' The ventilator, the rope position, the fixed furniture — all are identical to Helen's new arrangement.", clue: "Key Clue: Site of Original Murder" },
+  helen: { name: "Helen's Room — The Trap", text: "Roylott moved Helen here on the pretext of repairs. The bed is bolted to the floor. The bell-rope is a dummy bridge. The ventilator leads to Roylott's room. Holmes saw it all in minutes.", clue: "Key Clues: Bolted Bed · Dummy Bell-Rope" },
+  garden: { name: "The Gardens", text: "Wild and overgrown. A baboon and cheetah roam freely here, keeping visitors away. A band of gypsies camps at the edge — suspected falsely by Helen as a source of danger." },
+  vent: { name: "The Ventilator Shaft", text: "The crucial connection. Newly built, it links Julia/Helen's room to Roylott's — opening not to fresh air outside, but to the interior. The snake's highway between the iron safe and the sleeping victim.", clue: "Key Clue: The Snake's Route" },
+  stable: { name: "The Stables", text: "Roylott's horses are kept here. The exotic animals — the baboon and cheetah — have their cages nearby. The actual snake was kept in the study safe, not the stables." },
+  safe: { name: "The Iron Safe", text: "An iron safe in a country house bedroom was deeply suspicious to Holmes. His deduction: it contained a living occupant requiring feeding. Confirmed by the saucer of milk and the cane used for handling.", clue: "Key Clue: The Snake's Prison" }
+};
+let openRoomId = null;
+window.showRoom = function(id) {
+  const detail = document.getElementById('roomDetail');
+  if (openRoomId === id) { detail.style.display = 'none'; openRoomId = null; return; }
+  openRoomId = id;
+  const r = roomData[id];
+  detail.style.display = 'block';
+  detail.innerHTML = `<div style="font-family:'IM Fell English',serif;font-size:1.1rem;color:var(--smoke);margin-bottom:.4rem;">${r.name}</div><p style="font-size:.85rem;color:var(--faded);">${r.text}</p>${r.clue ? `<div style="display:inline-block;font-family:'Special Elite',monospace;font-size:8px;letter-spacing:1px;color:var(--red);border:1px solid var(--red);padding:2px 8px;margin-top:.4rem;text-transform:uppercase;">${r.clue}</div>` : ''}`;
+};
+
+// ── DIARY ──
+function switchDiary(who, btn) {
+  document.querySelectorAll('.diary-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('diaryHelen').style.display = who === 'helen' ? 'block' : 'none';
+  document.getElementById('diaryWatson').style.display = who === 'watson' ? 'block' : 'none';
+}
+
+// ── TRIAL ──
+const verdicts = {
+  guilty: '<strong style="color:var(--gold)">GUILTY of Murder in the First Degree.</strong><br><br>The court finds that Dr. Grimesby Roylott did, with premeditation and financial motive, train and deploy a venomous serpent with the intent to cause the deaths of his stepdaughters Julia and Helen Stoner. The mechanism — ventilator, rope, bolted bed — demonstrates clear deliberation. Had the accused survived, the sentence would have been death. The record is noted.',
+  manslaughter: '<strong style="color:var(--gold)">Verdict: Unlawful Killing — Manslaughter.</strong><br><br>The court acknowledges a dangerous animal kept in grossly negligent conditions resulting in human deaths. However, without direct testimony of intent, a full murder conviction cannot stand. A reckless disregard for human life is recorded. The accused is deceased. The matter is closed.',
+  notguilty: '<strong style="color:var(--gold)">Not Proven — Insufficient Evidence.</strong><br><br>The court notes that no witness directly observed Dr. Roylott deploying the serpent. The circumstantial case is compelling, but in law, compelling is not sufficient. The accused is deceased. The case remains open. However — Holmes would strongly disagree with this verdict.'
+};
+window.giveVerdict = function(v) {
+  document.getElementById('verdictArea').style.display = 'none';
+  const res = document.getElementById('verdictResult');
+  res.style.display = 'block';
+  res.innerHTML = `<div style="color:var(--parchment-dark);font-size:.95rem;">${verdicts[v]}</div>`;
+};
+
+// ── THINK LIKE HOLMES ──
+window.revealTheory = function() {
+  const input = document.getElementById('theoryInput').value.trim();
+  if (!input) { alert('Write your theory first!'); return; }
+  document.getElementById('theoryResponse').style.display = 'block';
+  document.getElementById('theoryResponse').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
+// ── SUSPICION METER ──
+const suspicionData = {
+  start: {
+    data: [
+      { name: 'Dr. Roylott', pct: 60, note: 'Known violent temper. Controls the household.' },
+      { name: 'The Gypsies', pct: 40, note: 'Helen initially suspects the gypsy band.' },
+      { name: 'Helen Stoner', pct: 5, note: 'She is clearly the victim, not the suspect.' },
+      { name: 'Unknown Entity', pct: 30, note: '"The speckled band" — identity unknown.' }
+    ],
+    note: 'At the start, Roylott is the obvious suspect — but suspicion is spread. The murder method is still completely unknown.'
+  },
+  mid: {
+    data: [
+      { name: 'Dr. Roylott', pct: 95, note: 'The three clues point exclusively to him.' },
+      { name: 'The Gypsies', pct: 2, note: 'Holmes dismisses this theory immediately.' },
+      { name: 'Helen Stoner', pct: 0, note: 'Completely cleared.' },
+      { name: 'Unknown Entity', pct: 3, note: 'Holmes knows but has not yet explained.' }
+    ],
+    note: 'After examining the room, Holmes is completely certain of Roylott\'s guilt — and the mechanism. He just needs to confirm it.'
+  },
+  end: {
+    data: [
+      { name: 'Dr. Roylott', pct: 100, note: 'Confirmed killer — died by his own method.' },
+      { name: 'The Gypsies', pct: 0, note: 'Entirely innocent.' },
+      { name: 'Helen Stoner', pct: 0, note: 'Victim and survivor.' },
+      { name: 'The Snake', pct: 80, note: 'The weapon — but not a criminal. Just a tool.' }
+    ],
+    note: 'Full revelation: Roylott is responsible. The snake was the instrument; he was the hand that wielded it.'
+  }
+};
+window.setSuspicion = function(state) {
+  suspicionState = state;
+  const d = suspicionData[state];
+  const bars = document.getElementById('suspicionBars');
+  bars.innerHTML = d.data.map(s => `
+    <div class="suspect-row">
+      <div class="suspect-name">${s.name}</div>
+      <div class="sus-bar-wrap"><div class="sus-bar" style="width:0%" data-target="${s.pct}"></div></div>
+      <div class="sus-pct">${s.pct}%</div>
+    </div>
+    <div style="font-size:.78rem;color:var(--mist);margin:-0.5rem 0 1rem 130px;font-style:italic;">${s.note}</div>
+  `).join('');
+  document.getElementById('suspicionNote').textContent = d.note;
+  setTimeout(() => { bars.querySelectorAll('.sus-bar').forEach(b => { b.style.width = b.dataset.target + '%'; }); }, 100);
+};
+
+// ── VICTORIAN (already in HTML) ──
+
+// ── PODCAST ──
+const podTotal = 18 * 60;
+window.togglePodcast = function() {
+  podPlaying = !podPlaying;
+  document.getElementById('podPlayBtn').textContent = podPlaying ? '⏸' : '▶';
+  if (podPlaying) {
+    podInterval = setInterval(() => {
+      podProgress = Math.min(podProgress + 1, podTotal);
+      document.getElementById('podFill').style.width = (podProgress / podTotal * 100) + '%';
+      const m = Math.floor(podProgress / 60), s = podProgress % 60;
+      document.getElementById('podTime').textContent = `${m}:${s.toString().padStart(2,'0')} / 18:00`;
+      document.querySelectorAll('.trans-line').forEach(l => l.classList.remove('current'));
+      const lines = document.querySelectorAll('.trans-line');
+      let active = null;
+      lines.forEach(l => { if (parseInt(l.dataset.t) <= podProgress) active = l; });
+      if (active) active.classList.add('current');
+      if (podProgress >= podTotal) { clearInterval(podInterval); podPlaying = false; document.getElementById('podPlayBtn').textContent = '▶'; }
+    }, 300);
+  } else { clearInterval(podInterval); }
+};
+window.seekPodcast = function(e) {
+  const bar = e.currentTarget;
+  const pct = e.offsetX / bar.offsetWidth;
+  podProgress = Math.floor(pct * podTotal);
+};
+
+// ── ID CARD ──
+window.generateID = function() {
+  const name = document.getElementById('idName').value.trim() || 'Anonymous Detective';
+  const spec = document.getElementById('idSpec').value.trim() || 'General Investigation';
+  const ranks = ['Junior Constable', 'Inspector', 'Senior Investigator', 'Consulting Detective'];
+  const rank = ranks[Math.min(Math.floor((qScore + collectedClues/2) / 3), 3)];
+  document.getElementById('idCardName').textContent = name;
+  document.getElementById('idCardRank').textContent = rank;
+  document.getElementById('idCardSpec').textContent = spec;
+  document.getElementById('idCardOutput').style.display = 'block';
+};
+
+// ── ESCAPE GAME ──
+const escapeNodes = [
+  { title: 'You Are Trapped', text: 'It is midnight. You are locked in Helen Stoner\'s room at Stoke Moran. The door is bolted from outside. You hear a low whistle from the wall. Something is moving.', choices: [{ text: 'Grab the bell-rope and pull it', next: 1 }, { text: 'Back against the far wall and wait', next: 2 }, { text: 'Strike a match and examine the ventilator', next: 3 }] },
+  { title: 'The Rope Moves', text: 'As you pull the rope you feel it resist — something is on it, descending. A yellow band drops onto the bed. The snake rears.', choices: [{ text: 'Run for the door', next: 4 }, { text: 'Drive it back with the lamp', next: 5 }] },
+  { title: 'The Waiting Game', text: 'You wait in darkness. The whistle comes again, closer. A faint sliding sound reaches the bed. Your nerves are iron — but the snake strikes before you see it.', choices: [{ text: 'Terrible outcome. Try again.', next: 0 }], ending: true, bad: true },
+  { title: 'The Ventilator', text: 'Your match reveals a small aperture — newly made, connecting to the next room. You can just see the rope loop attached near it. You understand the mechanism entirely.', choices: [{ text: 'Retrieve a cane from the room and wait by the ventilator', next: 5 }, { text: 'Shout an alarm immediately', next: 6 }] },
+  { title: 'Caught', text: 'The door holds. The snake strikes. The venom works quickly. They find you in the morning, like Julia. Another inquest, another open verdict.', choices: [{ text: 'Start again', next: 0 }], ending: true, bad: true },
+  { title: 'You Drive It Back', text: 'You strike the snake with the cane as it descends, driving it in a frenzy back through the ventilator. A terrible scream from the next room — then silence. You have survived. Roylott has not.', choices: [], ending: true, bad: false },
+  { title: 'The Alarm Raised', text: 'Your shout alerts Roylott — he recalls the snake before it strikes. Helen is moved to safety. Holmes is summoned. Three days later the full plan is uncovered, and Roylott flees the country. Close enough.', choices: [], ending: true, bad: false }
+];
+window.startEscape = function() { escapeNode = 0; renderEscape(); };
+function renderEscape() {
+  const node = escapeNodes[escapeNode];
+  const scene = document.getElementById('escapeScene');
+  let html = `<div class="scene-title">${node.title}</div><div class="scene-text">${node.text}</div>`;
+  if (node.ending) {
+    html += `<div style="margin-top:1rem;padding:.8rem;border-left:2px solid ${node.bad ? 'var(--red)' : 'var(--gold)'};color:${node.bad ? '#bf7a7a' : '#7abf7a'};font-style:italic;">${node.bad ? '✗ You did not survive.' : '✓ You survived — and solved the case.'}</div>`;
+    if (node.choices.length > 0) html += `<div class="scene-choices">${node.choices.map(c => `<button class="scene-choice" onclick="escapeChoice(${c.next})">${c.text}</button>`).join('')}</div>`;
+    else html += `<button class="btn" style="margin-top:1rem" onclick="startEscape()">Play Again</button>`;
+  } else {
+    html += `<div class="scene-choices">${node.choices.map(c => `<button class="scene-choice" onclick="escapeChoice(${c.next})">${c.text}</button>`).join('')}</div>`;
+  }
+  scene.innerHTML = html;
+}
+window.escapeChoice = function(next) { escapeNode = next; renderEscape(); };
+
+// ── EVIDENCE LOCKER ──
+const lockerItems = [
+  { icon: '🐍', name: 'The Murder Weapon', q: 'What type of creature was used to commit the murders?', opts: ['A trained baboon', 'An Indian swamp adder', 'A dart from a blowpipe', 'A slow-acting poison'], correct: 1, reward: 'The swamp adder — trained, deployed through the ventilator.' },
+  { icon: '🔒', name: 'The Hiding Place', q: 'Where did Roylott keep the snake between uses?', opts: ['In the garden', 'Under the floorboards', 'In an iron safe', 'In a basket under the bed'], correct: 2, reward: 'The iron safe in his study — the "papers" inside were alive.' },
+  { icon: '💰', name: 'The Motive', q: 'Why did Roylott kill his stepdaughters?', opts: ['He hated them', 'To claim their inheritance', 'They knew his secret', 'A family feud'], correct: 1, reward: 'Financial motive: marriage would transfer their income away from him.' },
+  { icon: '🔔', name: 'The Bridge', q: 'What did the dummy bell-rope actually serve as?', opts: ['A door alarm', 'A way for the snake to descend', 'A trap for Watson', 'A signal wire'], correct: 1, reward: 'A bridge — from the ventilator to the bolted bed below.' },
+];
+let lockerUnlocked = new Set();
+function renderLocker() {
+  const grid = document.getElementById('lockerGrid');
+  grid.innerHTML = lockerItems.map((item, i) => `
+    <div class="locker-item ${lockerUnlocked.has(i) ? 'unlocked' : 'locked'}" onclick="openLocker(${i})">
+      <span class="lock-icon">${lockerUnlocked.has(i) ? item.icon : '🔐'}</span>
+      <h4>${lockerUnlocked.has(i) ? item.name : '???'}</h4>
+      <p>${lockerUnlocked.has(i) ? item.reward : 'Answer a question to unlock'}</p>
+    </div>
+  `).join('');
+}
+window.openLocker = function(i) {
+  if (lockerUnlocked.has(i)) return;
+  lockerActive = i;
+  const item = lockerItems[i];
+  const q = document.getElementById('lockerQuestion');
+  q.style.display = 'block';
+  document.getElementById('lockerQ').textContent = item.q;
+  document.getElementById('lockerFeedback').textContent = '';
+  const opts = document.getElementById('lockerOpts');
+  opts.innerHTML = item.opts.map((o, j) => `<button class="q-opt" onclick="answerLocker(${j})">${o}</button>`).join('');
+  q.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+window.answerLocker = function(chosen) {
+  const item = lockerItems[lockerActive];
+  const btns = document.querySelectorAll('#lockerOpts .q-opt');
+  btns.forEach((b, i) => { b.disabled = true; if (i === item.correct) b.classList.add('correct'); else if (i === chosen) b.classList.add('wrong'); });
+  if (chosen === item.correct) {
+    document.getElementById('lockerFeedback').textContent = '✓ Correct! Evidence unlocked.';
+    document.getElementById('lockerFeedback').style.color = '#7abf7a';
+    lockerUnlocked.add(lockerActive);
+    setTimeout(() => { document.getElementById('lockerQuestion').style.display = 'none'; renderLocker(); }, 1200);
+  } else {
+    document.getElementById('lockerFeedback').textContent = '✗ Incorrect. Try another item.';
+    document.getElementById('lockerFeedback').style.color = '#bf7a7a';
+    setTimeout(() => { document.getElementById('lockerQuestion').style.display = 'none'; }, 1200);
+  }
+};
+
+// ── OBSERVATION TEST ──
+const obsScenes = [
+  { items: ['🕯️', '🐍', '🔒', '🥛', '📖', '🎩', '🔔', '🗝️'], questions: [
+    { q: 'How many objects were in the scene?', opts: ['6', '7', '8', '9'], correct: 2 },
+    { q: 'Was there a candle (🕯️) in the scene?', opts: ['Yes', 'No', 'Two candles', 'Not sure'], correct: 0 },
+    { q: 'Which of these was NOT in the scene?', opts: ['🐍 Snake', '🔒 Safe', '💊 Medicine', '🎩 Hat'], correct: 2 }
+  ]}
+];
+let obsQList = [], obsQCurrent = 0, obsCorrect = 0;
+window.startObsTest = function() {
+  const scene = obsScenes[0];
+  document.getElementById('obsStage1').style.display = 'none';
+  document.getElementById('obsStage2').style.display = 'block';
+  document.getElementById('obsScene').innerHTML = scene.items.map(i => `<span class="obs-item">${i}</span>`).join('');
+  obsQList = scene.questions; obsQCurrent = 0; obsCorrect = 0;
+  let t = 10;
+  document.getElementById('obsTimer').textContent = t;
+  const countdown = setInterval(() => {
+    t--;
+    document.getElementById('obsTimer').textContent = t;
+    if (t <= 0) {
+      clearInterval(countdown);
+      document.getElementById('obsStage2').style.display = 'none';
+      document.getElementById('obsStage3').style.display = 'block';
+      renderObsQ();
+    }
+  }, 1000);
+};
+function renderObsQ() {
+  if (obsQCurrent >= obsQList.length) {
+    const pct = Math.round(obsCorrect / obsQList.length * 100);
+    document.getElementById('obsResult').style.display = 'block';
+    document.getElementById('obsResult').innerHTML = `<div style="font-family:'IM Fell English',serif;font-size:1.2rem;color:var(--gold-light);">${pct >= 67 ? '"Remarkable observation, Watson." — Holmes' : '"You see, but you do not observe." — Holmes'}</div><div style="color:var(--mist);font-size:.88rem;margin-top:.5rem;">You got ${obsCorrect} of ${obsQList.length} correct (${pct}%)</div><button class="btn" style="margin-top:.8rem" onclick="resetObsTest()">Try Again</button>`;
+    return;
+  }
+  const q = obsQList[obsQCurrent];
+  document.getElementById('obsQ').textContent = q.q;
+  const opts = document.getElementById('obsOpts');
+  opts.innerHTML = q.opts.map((o, i) => `<button class="q-opt" onclick="answerObs(${i})">${o}</button>`).join('');
+  document.getElementById('obsFeedback').textContent = '';
+}
+window.answerObs = function(chosen) {
+  const q = obsQList[obsQCurrent];
+  const btns = document.querySelectorAll('#obsOpts .q-opt');
+  btns.forEach((b, i) => { b.disabled = true; if (i === q.correct) b.classList.add('correct'); else if (i === chosen) b.classList.add('wrong'); });
+  if (chosen === q.correct) { obsCorrect++; document.getElementById('obsFeedback').style.color = '#7abf7a'; document.getElementById('obsFeedback').textContent = '✓ Correct.'; }
+  else { document.getElementById('obsFeedback').style.color = '#bf7a7a'; document.getElementById('obsFeedback').textContent = '✗ Look more carefully next time.'; }
+  obsQCurrent++;
+  setTimeout(renderObsQ, 1200);
+};
+window.resetObsTest = function() {
+  document.getElementById('obsStage1').style.display = 'block';
+  document.getElementById('obsStage3').style.display = 'none';
+  document.getElementById('obsResult').style.display = 'none';
+};
+
+// ── QUIZ ──
+const quizQs = [
+  { q: 'How did Roylott introduce the snake into the victim\'s room?', opts: ['Under the door', 'Through the ventilator via the bell-rope', 'Through an open window', 'Hidden in bedding'], correct: 1, fb: 'The ventilator connected the rooms; the dummy bell-rope served as a ladder for the snake to descend.' },
+  { q: 'What was Roylott\'s financial motive?', opts: ['A disputed will', 'To keep the sisters\' inheritance', 'Revenge for a past wrong', 'Insurance fraud'], correct: 1, fb: 'Under the mother\'s will, marriage by either daughter would reduce his income. He killed to prevent it.' },
+  { q: 'What made Holmes immediately suspicious about the bed?', opts: ['It was unmade', 'It was bolted to the floor', 'It faced the wrong wall', 'It had no pillow'], correct: 1, fb: 'The bed was fixed directly below the bell-rope — the sleeper could not move away from the snake\'s landing point.' },
+  { q: 'Julia Stoner\'s dying words were?', opts: ['"He is coming!"', '"The band — the speckled band!"', '"The whistle..."', '"Look to the safe..."'], correct: 1, fb: '"The speckled band" described the mottled pattern of the swamp adder coiled about her head.' },
+  { q: 'What was actually kept in the iron safe?', opts: ['Legal papers', 'A trained snake', 'Stolen money', 'Letters from India'], correct: 1, fb: 'The snake was housed in the safe between its nightly deployments — fed milk, recalled by whistle.' },
+  { q: 'How did Roylott die?', opts: ['Shot by Watson', 'Fell from the ventilator', 'His own snake turned on him', 'Collapsed from shock'], correct: 2, fb: 'Holmes drove the snake back in a frenzy; it struck its own master. Holmes called it an indirect responsibility.' }
+];
+function renderQuizQ() {
+  if (qCurrent >= quizQs.length) { showQuizResult(); return; }
+  const q = quizQs[qCurrent];
+  document.getElementById('qProgressLabel').textContent = `Question ${qCurrent + 1} of ${quizQs.length}`;
+  document.getElementById('qProgressFill').style.width = ((qCurrent + 1) / quizQs.length * 100) + '%';
+  document.getElementById('qQuestion').textContent = q.q;
+  document.getElementById('qFeedback').textContent = '';
+  document.getElementById('qNext').style.display = 'none';
+  qAnswered = false;
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = q.opts.map((o, i) => `<button class="q-opt" onclick="answerQuiz(${i})">${o}</button>`).join('');
+}
+window.answerQuiz = function(chosen) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = quizQs[qCurrent];
+  document.querySelectorAll('#qOpts .q-opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+  });
+  if (chosen === q.correct) { qScore++; document.getElementById('qFeedback').style.color = '#7abf7a'; }
+  else { document.getElementById('qFeedback').style.color = '#bf7a7a'; }
+  document.getElementById('qFeedback').textContent = (chosen === q.correct ? '✓ ' : '✗ ') + q.fb;
+  document.getElementById('qNext').style.display = 'inline-block';
+};
+window.nextQuizQ = function() { qCurrent++; renderQuizQ(); };
+function showQuizResult() {
+  document.getElementById('quizActive').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const total = qScore + Math.floor(collectedClues / 2);
+  const ranks = [
+    { icon: '🏆', title: 'Consulting Detective', sub: 'Holmes-Level', desc: '"When you have eliminated the impossible, whatever remains must be the truth." You missed nothing.' },
+    { icon: '🔍', title: 'Scotland Yard Inspector', sub: 'Senior Investigator', desc: 'Sharp instincts and solid deductions. Holmes would call you useful — high praise from him.' },
+    { icon: '📖', title: 'Irregular Operative', sub: 'Baker Street Irregular', desc: 'Promising potential. Review the case file and look more carefully.' },
+    { icon: '🕯️', title: 'Curious Bystander', sub: 'Member of the Public', desc: 'The game is afoot — but you are still at the starting line. Go back and read.' }
+  ];
+  const r = total >= 8 ? ranks[0] : total >= 6 ? ranks[1] : total >= 4 ? ranks[2] : ranks[3];
+  document.getElementById('qRankIcon').textContent = r.icon;
+  document.getElementById('qRankTitle').textContent = r.title;
+  document.getElementById('qRankSub').textContent = r.sub;
+  document.getElementById('qRankDesc').textContent = r.desc;
+  document.getElementById('qFinalScore').textContent = qScore;
+  document.getElementById('qFinalClues').textContent = collectedClues;
+  updateRank();
+}
+window.restartQuiz = function() {
+  qScore = 0; qCurrent = 0; qAnswered = false;
+  document.getElementById('quizActive').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuizQ();
+};
+renderQuizQ();
+
+// ── EASTER EGG ──
+const eggs = [
+  '"When a doctor goes wrong, he is the first of criminals. He has nerve and he has knowledge." — Holmes',
+  '"The world is full of obvious things which nobody by any chance ever observes." — Holmes',
+  '"Violence does, in truth, recoil upon the violent, and the schemer falls into the pit which he digs for another." — Holmes',
+  '"It is a capital mistake to theorise before one has data." — Holmes',
+  '"Elementary, my dear Watson." — never actually written this way by Conan Doyle',
+  '"I confess that it is not the situation I would have chosen, had I consulted my own wishes." — Holmes, on sitting in the dark with a snake.',
+  '"I am no doubt indirectly responsible for Dr. Roylott\'s death, and I cannot say that it is likely to weigh very heavily upon my conscience." — Holmes'
+];
+let eggOpen = false;
+window.toggleEgg = function() {
+  const pop = document.getElementById('eggPop');
+  if (eggOpen) { pop.classList.remove('open'); eggOpen = false; }
+  else { document.getElementById('eggText').textContent = eggs[Math.floor(Math.random() * eggs.length)]; pop.classList.add('open'); eggOpen = true; }
+};
+
+// Smooth scroll nav
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href.startsWith('#')) { e.preventDefault(); document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
